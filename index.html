@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<title>Reason Why @Ganggers</title>
+<title>10 Reason</title>
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
 <style>
 :root{--navy:#0d1b3e;--purple:#3a1c71;--pink:#ff6fa5;--star:#ffe66d;--white:#f4f1ff}
@@ -18,7 +18,7 @@ button:focus-visible{outline:3px solid var(--star);outline-offset:3px}
 .btn{font-family:'Press Start 2P','Courier New',monospace;font-size:.8rem;background:var(--pink);color:#1a0b2e;border:0;padding:.9rem 1.2rem;box-shadow:0 5px 0 #b13e6f}
 .btn:active{transform:translateY(4px);box-shadow:0 1px 0 #b13e6f}
 
-#hud{position:fixed;top:.8rem;left:.8rem;right:.8rem;z-index:10;display:flex;justify-content:space-between;align-items:center;font-size:.7rem;pointer-events:none;opacity:0;transition:opacity .5s}
+#hud{position:fixed;top:.8rem;left:.8rem;right:.8rem;z-index:10;display:flex;justify-content:space-between;align-items:center;font-size:.55rem;pointer-events:none;opacity:0;transition:opacity .5s}
 #hud.on{opacity:1}
 #hud .px{color:var(--star);text-shadow:2px 2px 0 #000}
 #hud div:last-child{display:flex;gap:.5rem;pointer-events:auto}
@@ -27,7 +27,7 @@ button:focus-visible{outline:3px solid var(--star);outline-offset:3px}
 #title{position:fixed;inset:0;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.4rem;text-align:center;padding:1rem;background:rgba(10,16,48,.35);transition:opacity .8s,visibility .8s}
 #title.gone{opacity:0;visibility:hidden}
 #title h1{font-family:'Press Start 2P',monospace;font-size:clamp(1.6rem,8vw,3.6rem);line-height:1.3;color:var(--star);text-shadow:4px 4px 0 var(--pink),8px 8px 0 #000}
-#title .who{font-size:1.7rem;color:#cfc8ff}
+#title .who{font-size:1.25rem;line-height:1.2;color:#cfc8ff}#title .who div:nth-child(2){color:var(--pink);font-size:1rem}
 #title .who b{color:var(--pink);font-weight:400}
 #start{animation:blink 1s steps(2) infinite}
 @keyframes blink{50%{opacity:.25}}
@@ -43,20 +43,20 @@ button:focus-visible{outline:3px solid var(--star);outline-offset:3px}
 #end{position:fixed;inset:0;z-index:25;display:none;align-items:center;justify-content:center;padding:1rem;pointer-events:none}
 #end.on{display:flex}
 #end .box{pointer-events:auto;max-width:34rem;width:100%;max-height:86vh;overflow:auto;padding:1.4rem 1.2rem;text-align:center}
-#end h2{font-family:'Press Start 2P',monospace;font-size:clamp(.9rem,4vw,1.3rem);color:var(--star);line-height:1.5;margin-bottom:.8rem}
-#rlist{text-align:left;font-size:1.35rem;line-height:1.1;margin-bottom:1rem;padding-left:1.4rem;color:#e6e0ff}
+#end h2{font-family:'Press Start 2P',monospace;font-size:clamp(.5rem,2.3vw,.7rem);color:var(--star);line-height:1.5;margin-bottom:.8rem}
+#rlist{text-align:left;font-size:1.15rem;line-height:1.1;margin-bottom:1rem;padding-left:1.4rem;color:#e6e0ff}
 #rlist li{margin-bottom:.45rem}
 #rlist b{color:var(--star);font-weight:400}
-#letter{font-size:1.6rem;line-height:1.15;white-space:pre-line;margin-bottom:.8rem}
-#sig{color:var(--pink);margin-bottom:.8rem}
-#score{font-family:'Press Start 2P',monospace;font-size:.6rem;color:#9a94cf;margin-bottom:1.1rem;line-height:1.7}
-#msg{margin-top:1rem;font-size:1.8rem;color:var(--pink);min-height:2rem}
+#letter{font-size:1.3rem;line-height:1.15;white-space:pre-line;margin-bottom:.8rem}
+#sig{color:var(--pink);font-size:1.3rem;margin-bottom:.8rem}
+#score{font-family:'Press Start 2P',monospace;font-size:.5rem;color:#9a94cf;margin-bottom:1.1rem;line-height:1.7}
+#msg{margin-top:1rem;font-size:1.45rem;line-height:1.1;color:var(--pink);min-height:3.6rem}#end .btn{font-size:.58rem;padding:.7rem 1rem}
 </style>
 </head>
 <body>
 <canvas id="cv"></canvas>
 
-<div id="hud"><div class="px" id="stars">★ 0/10</div><div><button id="snd" aria-label="Toggle sound">SND ON</button></div></div>
+<div id="hud"><div class="px" id="stars">★ 0/10</div></div>
 
 <div id="title">
   <h1>STARFIELD<br>QUEST</h1>
@@ -80,24 +80,24 @@ button:focus-visible{outline:3px solid var(--star);outline-offset:3px}
 <script>
 /* ================= EDIT HERE ================= */
 const CONFIG={
-  herName:"Her/his name", myName:"Your name",
+  herName:"Aye", myName:"Ayi",
   music:"",                                  // optional "song.mp3" in same folder
-  me:{accent:"#4da3ff", visor:"#7fe7ff"},    // astronaut colors (Player 1 = you)
-  her:{accent:"#ff6fa5", visor:"#ffc2dc"},   // Player 2 = her
+  her:{accent:"#4da3ff", visor:"#7fe7ff"},    // astronaut colors (Player 1 = you)
+  me:{accent:"#ff6fa5", visor:"#ffc2dc"},   // Player 2 = her
   reasons:[ // photo optional: "photos/1.jpg"
-    {t:"Your smile",x:"One smile from you and even my worst day gets lighter.",photo:""},
-    {t:"Ordinary moments, special",x:"A simple walk or late-night chat becomes a memory I want to keep.",photo:""},
-    {t:"Your laugh",x:"My favorite sound in the whole universe. I'd do almost anything to hear it.",photo:""},
-    {t:"You really listen",x:"You hear what I say and what I don't, and you never make me feel small.",photo:""},
-    {t:"You're kind to everyone",x:"How you treat people when no one is watching is what I admire most.",photo:""},
-    {t:"You help me grow",x:"Around you I want to be better, because you believe I can be.",photo:""},
-    {t:"I can be myself",x:"No acting, no pretending. You love the real me, flaws included.",photo:""},
-    {t:"Your strength",x:"I've seen how hard you work and how you keep going. You inspire me.",photo:""},
-    {t:"You feel like home",x:"Wherever we are, with you I feel safe, calm, and where I belong.",photo:""},
-    {t:"Because you're you",x:"Not for one thing you do, but for everything you are. You're the person I'm proudest to love.",photo:""}
+    {t:"Around you",x:"i like the person i become when i'm talking to you.",photo:""},
+    {t:"Free Entertainment",x:"Somehow, your nonsense has become part of my daily entertainment. =].",photo:""},
+    {t:"Suspicious Memo",x:"I remember the most unnecessary details about you. Ask me why, and suddenly I know nothing.",photo:""},
+    {t:"No escape",x:"Your sense of humor has unfortunately become something I look forward to.",photo:""},
+    {t:"Hehe",x:"For accepting my apologies instead of making me feel like one mistake is all I'll ever be.",photo:""},
+    {t:"Your way",x:"I love how you try to understand me, even when I'm not the easiest person to understand.",photo:""},
+    {t:"I appreciate",x:"I appreciate that you still try to make room for me in your life, means a lot for me.",photo:""},
+    {t:"Under investigation",x:"You're still full of surprises, and I have questions.",photo:""},
+    {t:"What a person",x:"There's genuinely so much to admire about you.",photo:""},
+    {t:"Hehe",x:"I could list a hundred reasons, but at the end of the day, they're all about you being you.",photo:""}
   ],
-  letter:"I hope you felt even a little of how much you mean to me.\nThank you for being you.\nI love you today, and more tomorrow.",
-  ask:"SEND MY LOVE ♥", answer:"I love you. Always. 💗"
+  letter:"I guess this is my way of saying that i (kinda) like you 😅 (kinda). Not just for the obvious reasons, but for all the little things that make you who you are.",
+  ask:"TAP TAP!", answer:"I'm glad I met you. That's pretty much it."
 };
 /* ============================================= */
 const $=id=>document.getElementById(id),C=CONFIG,R=C.reasons.slice(0,10),N=R.length;
@@ -128,7 +128,7 @@ function starPos(){
    case 3:x=cx+ax*.8*Math.cos(u*1.3);y=cy+ay*1.4*Math.sin(u*1.3);break;
    default:x=cx+ax*Math.sin(u*1.4);y=cy+ay*1.3*Math.sin(u*2.8)}
   const b=Math.min(1,starT*.9);x=W+40+(x-W-40)*(1-Math.pow(1-b,3));return{x,y}}
-function drawStar(x,y,s,a){ctx.globalAlpha=a*.25;ctx.fillStyle="#ffe66d";ctx.fillRect(x-s*7,y-s*7,s*14,s*14);ctx.globalAlpha=a;spr(STAR,x-4.5*s,y-4.5*s,{Y:"#ffe66d"},s);ctx.globalAlpha=1}
+function drawStar(x,y,s,a){const g=Math.max(s+1,Math.round(s*1.6));ctx.globalAlpha=a*.22;spr(STAR,x-4.5*g,y-4.5*g,{Y:"#ffe66d"},g);ctx.globalAlpha=a;spr(STAR,x-4.5*s,y-4.5*s,{Y:"#ffe66d"},s);ctx.globalAlpha=1}
 function line(a,b,w){ctx.strokeStyle="#ff9ccb";ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke()}
 
 let last=0;
@@ -141,7 +141,7 @@ function loop(ts){requestAnimationFrame(loop);const dt=Math.min(.05,(ts-last)/10
   const pulse=done?.6+.4*Math.sin(t*4):.55;
   for(let i=1;i<lit;i++){ctx.globalAlpha=pulse;line(pts[i-1],pts[i],P*.7)}
   if(lit>=N){ctx.globalAlpha=pulse;line(pts[N-1],pts[0],P*.7)}ctx.globalAlpha=1;
-  pts.forEach((p,i)=>{if(i<lit)drawStar(p.x,p.y,Math.max(2,P*.55),1);else{ctx.fillStyle="rgba(255,255,255,.28)";ctx.fillRect(p.x-P/2,p.y-P/2,P,P)}});
+  pts.forEach((p,i)=>{if(i<lit)drawStar(p.x,p.y,Math.max(2,P*.55),1);else{const u=Math.max(2,P*.55);ctx.globalAlpha=.3;spr(STAR,p.x-4.5*u,p.y-4.5*u,{Y:"#fff"},u);ctx.globalAlpha=1}});
   // ground layers
   [[.2,"#2a1760",gy-P*7,.011,6],[.5,"#3a1c71",gy-P*2,.02,4]].forEach(([sp,col,base,fq,k])=>{ctx.fillStyle=col;for(let x=0;x<W+P;x+=P){const wx=x+off*sp,h=Math.round((Math.sin(wx*fq)*.5+.5+Math.sin(wx*fq*2.7)*.25)*k)*P;ctx.fillRect(x,base-h,P,H-base+h)}});
   ctx.fillStyle="#52328f";ctx.fillRect(0,gy,W,H-gy);ctx.fillStyle="#3f2573";
@@ -165,7 +165,6 @@ function burst(x,y,n){const cs=["#ffe66d","#ff6fa5","#7fe7ff","#f4f1ff"];for(let
 let AC,mute=false,bgm;
 function beep(f,d,at,type){if(mute)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain(),s=AC.currentTime+(at||0);o.type=type||"square";o.frequency.value=f;g.gain.setValueAtTime(.05,s);g.gain.exponentialRampToValueAtTime(.0001,s+d);o.connect(g);g.connect(AC.destination);o.start(s);o.stop(s+d)}catch(e){}}
 function jingle(base){[1,1.25,1.5,2].forEach((m,i)=>beep(base*m,.12,i*.09))}
-$("snd").onclick=()=>{mute=!mute;$("snd").textContent=mute?"SND OFF":"SND ON";if(bgm)mute?bgm.pause():bgm.play().catch(()=>{})};
 
 /* flow */
 function catchStar(){if(st!=="play")return;const p=starPos();fly={sx:p.x,sy:p.y,tt:0};st="fly";$("hint").style.display="none";jingle(330*Math.pow(2,lvl/10))}
@@ -187,7 +186,7 @@ $("start").onclick=()=>{$("title").classList.add("gone");$("hud").classList.add(
   setTimeout(spawn,700)};
 $("ask").onclick=()=>{$("msg").textContent=C.answer;jingle(660);for(let k=0;k<8;k++)setTimeout(()=>burst(W*(.1+Math.random()*.8),H*(.1+Math.random()*.4),26),k*260)};
 
-$("who").innerHTML="";const w=$("who");w.append("P1 ");const b1=document.createElement("b");b1.textContent=C.myName;const b2=document.createElement("b");b2.textContent=C.herName;w.append(b1," ♥ P2 ",b2);
+const w=$("who");w.innerHTML="";const mk=(l,n)=>{const d=document.createElement("div"),b=document.createElement("b");b.textContent=n;d.append(l,b);return d};const hh=document.createElement("div");hh.textContent="♥";w.append(mk("P1 ",C.myName),hh,mk("P2 ",C.herName));
 $("letter").textContent=C.letter;$("sig").textContent="— "+C.myName;$("ask").textContent=C.ask;
 </script>
 </body>
